@@ -1,0 +1,25 @@
+[Unit]
+Description=Kiosk audio recorder
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kiosk
+Group=audio
+WorkingDirectory=/opt/kiosk-recorder
+Environment=KIOSK_CONFIG=/etc/kiosk-recorder/config.toml
+ExecStart=/opt/kiosk-recorder/venv/bin/python /opt/kiosk-recorder/recorder.py
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/kiosk-recorder
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

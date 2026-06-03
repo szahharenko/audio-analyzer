@@ -1,0 +1,37 @@
+# /etc/kiosk-recorder/config.toml
+# Copy to that path and edit per kiosk.
+
+[device]
+# Stable identifier for this Pi. Defaults to /proc/cpuinfo Serial if blank.
+device_uid = ""
+# Long random bearer token issued by the server when this device was registered.
+api_token  = "REPLACE_WITH_TOKEN_FROM_SERVER"
+
+[server]
+# Base URL of the ingest server (Caddy front-door, https only).
+url = "https://ingest.example.com"
+# Path appended to the base URL.
+upload_path = "/ingest/audio"
+
+[audio]
+# ALSA device name. Find candidates with:  arecord -L
+# Common: "plughw:1,0" for the first USB mic.
+input_device   = "plughw:1,0"
+sample_rate_hz = 16000
+channels       = 1
+
+[vad]
+# webrtcvad aggressiveness 0–3. 2 is a good kiosk default.
+aggressiveness    = 2
+# A segment ends after this many ms of continuous silence.
+silence_end_ms    = 800
+# Segments shorter than this are discarded as noise/cough.
+min_segment_ms    = 1500
+# Segments longer than this are force-split.
+max_segment_ms    = 120000
+
+[storage]
+# Where pending uploads + the SQLite queue live.
+spool_dir         = "/var/lib/kiosk-recorder/spool"
+# Refuse to record once free space drops below this (MB).
+min_free_mb       = 500

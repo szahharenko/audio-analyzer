@@ -1,0 +1,10 @@
+{$INGEST_DOMAIN} {
+    encode gzip
+    reverse_proxy app:8000 {
+        # Allow large multipart bodies (audio chunks up to ~20 MB).
+        flush_interval -1
+    }
+    request_body {
+        max_size 25MB
+    }
+}
